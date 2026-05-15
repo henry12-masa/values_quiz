@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>価値観選択クイズ</title>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+    crossorigin="anonymous"></script>
+
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ecfeff,#f0fdf4);color:#333;text-align:center}
+    header{padding:25px 10px;background:#0f766e;color:white}
+    h1{margin:0;font-size:30px}
+    .note{font-size:14px;margin-top:10px}
+    .ad-area{max-width:900px;margin:20px auto;padding:10px;background:white;border-radius:12px}
+    .container{max-width:850px;margin:25px auto;padding:25px;background:white;border-radius:20px;box-shadow:0 0 25px rgba(0,0,0,.15)}
+    .question{font-size:22px;font-weight:bold;line-height:1.7;margin:25px 0}
+    .choices button{display:block;width:100%;margin:12px 0;padding:15px;font-size:16px;border:none;border-radius:12px;cursor:pointer;background:#ccfbf1;color:#333;transition:.2s}
+    .choices button:hover{background:#99f6e4;transform:scale(1.02)}
+    .choices button.selected{background:#5eead4;font-weight:bold}
+    .choices button:disabled{cursor:not-allowed;opacity:.85}
+    .progress{margin-top:15px;color:#777}
+    .result{display:none;line-height:1.8}
+    .result-title{font-size:30px;color:#0f766e;margin-bottom:15px;font-weight:bold}
+    .score-box{margin-top:20px;font-size:16px;color:#0f766e;font-weight:bold;line-height:1.8}
+    .restart{margin-top:25px;padding:14px 30px;font-size:17px;border:none;border-radius:999px;background:#0f766e;color:white;cursor:pointer}
+    .restart:hover{background:#115e59}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>価値観選択クイズ</h1>
+  <div class="note">あなたが人生で大切にしている価値観を診断します</div>
+</header>
+
+<div class="ad-area">
+  <!-- チェス -->
+  <ins class="adsbygoogle"
+    style="display:block"
+    data-ad-client="ca-pub-8398161859137802"
+    data-ad-slot="5599163841"
+    data-ad-format="auto"
+    data-full-width-responsive="true"></ins>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
+
+<div class="container">
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-title" id="resultTitle"></div>
+    <div id="resultText"></div>
+    <div class="score-box" id="scoreBox"></div>
+    <button class="restart" onclick="restartQuiz()">もう一度診断する</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q:"人生で一番大事にしたいものは？",
+    choices:[
+      {text:"安定した生活",type:"stability"},
+      {text:"自由な生き方",type:"freedom"},
+      {text:"人とのつながり",type:"relation"},
+      {text:"成長や達成感",type:"growth"}
+    ]
+  },
+  {
+    q:"仕事を選ぶ時に重視するのは？",
+    choices:[
+      {text:"収入や将来性",type:"stability"},
+      {text:"裁量や自由度",type:"freedom"},
+      {text:"人間関係の良さ",type:"relation"},
+      {text:"挑戦できる環境",type:"growth"}
+    ]
+  },
+  {
+    q:"休日の理想は？",
+    choices:[
+      {text:"家で安心して過ごす",type:"stability"},
+      {text:"思いつきで出かける",type:"freedom"},
+      {text:"家族や友人と会う",type:"relation"},
+      {text:"勉強や趣味を深める",type:"growth"}
+    ]
+  },
+  {
+    q:"お金の使い方で近いのは？",
+    choices:[
+      {text:"貯金や備えを優先",type:"stability"},
+      {text:"経験や旅に使う",type:"freedom"},
+      {text:"大切な人へのプレゼント",type:"relation"},
+      {text:"自己投資に使う",type:"growth"}
+    ]
+  },
+  {
+    q:"迷った時、最後に決め手になるのは？",
+    choices:[
+      {text:"失敗しにくいか",type:"stability"},
+      {text:"自分らしいか",type:"freedom"},
+      {text:"周りを大切にできるか",type:"relation"},
+      {text:"成長につながるか",type:"growth"}
+    ]
+  },
+  {
+    q:"理想の暮らしは？",
+    choices:[
+      {text:"落ち着いた安心の暮らし",type:"stability"},
+      {text:"場所に縛られない暮らし",type:"freedom"},
+      {text:"好きな人に囲まれる暮らし",type:"relation"},
+      {text:"常に新しい挑戦がある暮らし",type:"growth"}
+    ]
+  },
+  {
+    q:"人から言われて嬉しい言葉は？",
+    choices:[
+      {text:"信頼できるね",type:"stability"},
+      {text:"自由で面白いね",type:"freedom"},
+      {text:"優しいね",type:"relation"},
+      {text:"努力家だね",type:"growth"}
+    ]
+  },
+  {
+    q:"嫌だと感じやすい状況は？",
+    choices:[
+      {text:"先が見えない状況",type:"stability"},
+      {text:"束縛される状況",type:"freedom"},
+      {text:"孤立する状況",type:"relation"},
+      {text:"成長できない状況",type:"growth"}
+    ]
+  },
+  {
+    q:"友人関係で大事なのは？",
+    choices:[
+      {text:"長く続く安心感",type:"stability"},
+      {text:"お互い自由でいられること",type:"freedom"},
+      {text:"深く分かり合えること",type:"relation"},
+      {text:"刺激し合えること",type:"growth"}
+    ]
+  },
+  {
+    q:"成功とは何だと思う？",
+    choices:[
+      {text:"安心して暮らせること",type:"stability"},
+      {text:"好きなように生きられること",type:"freedom"},
+      {text:"大切な人と幸せでいること",type:"relation"},
+      {text:"目標を達成し続けること",type:"growth"}
+    ]
+  },
+  {
+    q:"新しい誘いを受けた時は？",
+    choices:[
+      {text:"安全か確認してから決める",type:"stability"},
+      {text:"面白そうならすぐ行く",type:"freedom"},
+      {text:"誰と行くかで決める",type:"relation"},
+      {text:"自分の経験になるなら行く",type:"growth"}
+    ]
+  },
+  {
+    q:"将来に対して一番ほしいものは？",
+    choices:[
+      {text:"安心",type:"stability"},
+      {text:"自由",type:"freedom"},
+      {text:"愛情",type:"relation"},
+      {text:"実力",type:"growth"}
+    ]
+  },
+  {
+    q:"苦手な人は？",
+    choices:[
+      {text:"無責任な人",type:"stability"},
+      {text:"干渉してくる人",type:"freedom"},
+      {text:"思いやりがない人",type:"relation"},
+      {text:"向上心がない人",type:"growth"}
+    ]
+  },
+  {
+    q:"頑張れる理由は？",
+    choices:[
+      {text:"安定した未来のため",type:"stability"},
+      {text:"自由を手に入れるため",type:"freedom"},
+      {text:"大切な人のため",type:"relation"},
+      {text:"理想の自分になるため",type:"growth"}
+    ]
+  },
+  {
+    q:"最後に、今のあなたに一番近いのは？",
+    choices:[
+      {text:"安心できる土台を作りたい",type:"stability"},
+      {text:"もっと自由に動きたい",type:"freedom"},
+      {text:"人との絆を大事にしたい",type:"relation"},
+      {text:"もっと成長したい",type:"growth"}
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let scores = { stability:0, freedom:0, relation:0, growth:0 };
+let answered = false;
+
+const questionEl = document.getElementById("question");
+const choicesEl = document.getElementById("choices");
+const progressEl = document.getElementById("progress");
+const quizEl = document.getElementById("quiz");
+const resultEl = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+const resultText = document.getElementById("resultText");
+const scoreBox = document.getElementById("scoreBox");
+
+function showQuestion(){
+  answered = false;
+  const q = questions[currentQuestion];
+  questionEl.textContent = q.q;
+  choicesEl.innerHTML = "";
+
+  q.choices.forEach(choice=>{
+    const btn = document.createElement("button");
+    btn.textContent = choice.text;
+    btn.onclick = () => selectAnswer(choice.type, btn);
+    choicesEl.appendChild(btn);
+  });
+
+  progressEl.textContent = `${currentQuestion + 1} / ${questions.length}`;
+}
+
+function selectAnswer(type, button){
+  if(answered) return;
+  answered = true;
+  scores[type]++;
+  button.classList.add("selected");
+
+  document.querySelectorAll(".choices button").forEach(btn=>{
+    btn.disabled = true;
+  });
+
+  setTimeout(()=>{
+    currentQuestion++;
+    if(currentQuestion < questions.length){
+      showQuestion();
+    }else{
+      showResult();
+    }
+  },700);
+}
+
+function showResult(){
+  quizEl.style.display = "none";
+  resultEl.style.display = "block";
+
+  const topType = Object.keys(scores).reduce((a,b)=>scores[a] > scores[b] ? a : b);
+
+  const results = {
+    stability:{
+      title:"安定重視タイプ",
+      text:"あなたは安心できる土台や信頼を大切にするタイプです。堅実で責任感があり、長く続く関係や安定した環境で力を発揮しやすいでしょう。"
+    },
+    freedom:{
+      title:"自由重視タイプ",
+      text:"あなたは自分らしく動けることを大切にするタイプです。縛られすぎる環境よりも、裁量があり、新しい経験ができる場所で魅力が出ます。"
+    },
+    relation:{
+      title:"つながり重視タイプ",
+      text:"あなたは人との関係や思いやりを大切にするタイプです。大切な人のために頑張れる力があり、周囲に安心感を与えます。"
+    },
+    growth:{
+      title:"成長重視タイプ",
+      text:"あなたは挑戦や達成感を大切にするタイプです。今より良くなりたい気持ちが強く、努力を積み重ねることで大きく伸びていけます。"
+    }
+  };
+
+  resultTitle.textContent = results[topType].title;
+  resultText.textContent = results[topType].text;
+  scoreBox.innerHTML =
+    `安定：${scores.stability}<br>
+     自由：${scores.freedom}<br>
+     つながり：${scores.relation}<br>
+     成長：${scores.growth}`;
+}
+
+function restartQuiz(){
+  currentQuestion = 0;
+  scores = { stability:0, freedom:0, relation:0, growth:0 };
+  quizEl.style.display = "block";
+  resultEl.style.display = "none";
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
